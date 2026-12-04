@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Ajay Mobile Repairing — Smart Repair, Better Service</title>
+  <style>
+    :root {
+      --bg-app: #f6f8ff;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-soft: #e0e7ff;
+      --indigo: #4f46e5;
+      --violet: #7c3aed;
+      --cyan: #0891b2;
+      --emerald: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background:
+        radial-gradient(700px 360px at 10% 0%, rgba(79, 70, 229, 0.14), transparent 65%),
+        radial-gradient(650px 340px at 95% 5%, rgba(8, 145, 178, 0.14), transparent 60%),
+        var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .container-sm {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .auth-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-trigger {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--indigo), var(--violet), var(--cyan));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.35);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--indigo);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-desktop {
+        display: flex;
+      }
+      .nav-mobile {
+        display: none !important;
+      }
+    }
+
+    .nav-mobile {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px 10px 8px;
+      border-top: 1px solid #eef2ff;
+      background: #ffffff;
+    }
+
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--indigo), var(--violet));
+      color: #ffffff;
+      box-shadow: 0 4px 12px -3px rgba(79, 70, 229, 0.4);
+    }
+
+    .nav-mobile .nav-btn {
+      flex-direction: column;
+      padding: 6px 4px;
+      font-size: 11px;
+      gap: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      height: 34px;
+      padding: 0 12px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo), var(--violet), var(--cyan));
+      color: #ffffff;
+      box-shadow: 0 6px 16px -5px rgba(79, 70, 229, 0.4);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: #1e1b4b;
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .btn-soft-indigo {
+      background: #eef2ff;
+      color: #3730a3;
+      border-color: #c7d2fe;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: #fff1f2;
+      color: var(--red);
+      border-color: #fecdd3;
+    }
+
+    .hero {
+      border-radius: 20px;
+      background: linear-gradient(135deg, #4338ca 0%, #6d28d9 52%, #0891b2 100%);
+      color: #ffffff;
+      padding: 24px 20px;
+      box-shadow: 0 14px 30px -12px rgba(67, 56, 202, 0.42);
+    }
+
+    @media (min-width: 640px) {
+      .hero {
+        padding: 32px 28px;
+      }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hero-offer {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 14px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      background: #fcd34d;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 4px 16px -8px rgba(79, 70, 229, 0.12);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 14px;
+      padding: 10px 12px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .input, .select {
+      height: 42px;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      background: #ffffff;
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .alert-err {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 24px 0 12px;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .row-item {
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+    }
+
+    .row-item:last-child {
+      border-bottom: 0;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .chip {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, var(--indigo), var(--violet));
+      color: #ffffff;
+      border-color: var(--indigo);
+    }
+
+    .prod-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .prod-img-placeholder {
+      width: 100%;
+      height: 150px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eef2ff, #ecfeff);
+      border: 1px dashed #c7d2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4f46e5;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin: 14px 0;
+    }
+
+    .t-step {
+      text-align: center;
+    }
+
+    .t-dot-wrap {
+      display: flex;
+      align-items: center;
+    }
+
+    .t-line {
+      height: 3px;
+      flex: 1;
+      background: #e2e8f0;
+    }
+
+    .t-line.done {
+      background: linear-gradient(90deg, var(--indigo), var(--cyan));
+    }
+
+    .t-line.empty {
+      background: transparent;
+    }
+
+    .t-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .t-dot.done {
+      background: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+    }
+
+    .t-label {
+      font-size: 10px;
+      margin-top: 5px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    .t-label.done {
+      color: #0f172a;
+    }
+
+    #toast-wrap {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: calc(100% - 32px);
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.4);
+      pointer-events: auto;
+    }
+
+    .toast-msg.err {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+
+    #modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    #modal-bg.open {
+      display: flex;
+    }
+
+    #modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast-wrap"></div>
+  <div id="modal-bg"><div id="modal-card"></div></div>
+  <div id="app" class="app-shell"></div>
+
+  <script>
+    const STORAGE_KEY = 'ajay_repair_apk_v7';
+    const DEFAULT_ADMIN_PIN = '258963';
+    const OWNER_WHATSAPP = '917565814866';
+    const memoryStore = {};
+
+    const REPAIR_STATUSES = ['Pending', 'Accepted', 'In Progress', 'Ready', 'Completed'];
+    const COMMON_PROBLEMS = [
+      'Broken display', 'Battery problem', 'Charging problem', 'Water damage',
+      'Speaker problem', 'Microphone problem', 'Camera problem', 'Software problem',
+      'Network problem', 'Phone not turning on', 'Other'
+    ];
+
+    const DEFAULT_SETTINGS = {
+      shop: 'Ajay Mobile Repairing',
+      tag: 'Smart Repair, Better Service',
+      banner: 'Fast, reliable mobile repair & genuine accessories',
+      wa: OWNER_WHATSAPP,
+      open: 'Mon–Sat: 10:00 AM – 8:30 PM',
+      addr: 'Main Market Road, Shop No. 12',
+      offer: 'Free screen guard on every display replacement!',
+      apkUrl: ''
+    };
+
+    const DEFAULT_PRODUCTS = [
+      { id: 'prd-1', name: '20W USB-C Fast Charger', model: 'Universal Type-C', cat: 'Chargers', price: 899, dp: 699, stock: 14, desc: 'PD 3.0 fast charging adapter with over-voltage protection.', img: '', feat: true, on: true },
+      { id: 'prd-2', name: '9H Edge-to-Edge Tempered Glass', model: 'Redmi / Samsung / Vivo', cat: 'Tempered Glass', price: 299, dp: 199, stock: 32, desc: 'Oleophobic anti-fingerprint coating for major models.', img: '', feat: true, on: true },
+      { id: 'prd-3', name: 'Braided Type-C to Type-C Cable (1.5m)', model: 'All Type-C Devices', cat: 'USB Cables', price: 399, dp: 299, stock: 20, desc: '60W fast data & charging nylon braided cable.', img: '', feat: true, on: true }
+    ];
+
+    const DEFAULT_SERVICES = [
+      { id: 'srv-1', n: 'Display / Touch Replacement', p: 1200 },
+      { id: 'srv-2', n: 'Battery Replacement', p: 800 },
+      { id: 'srv-3', n: 'Charging Jack / Port Repair', p: 350 },
+      { id: 'srv-4', n: 'Software Flashing & Unlock', p: 300 }
+    ];
+
+    function loadState() {
+      const base = {
+        users: [], cur: null, products: [...DEFAULT_PRODUCTS],
+        cats: ['Mobile Displays', 'Batteries', 'Chargers', 'USB Cables', 'Earphones', 'Covers', 'Tempered Glass', 'Other Accessories'],
+        bookings: [], set: { ...DEFAULT_SETTINGS }, services: [...DEFAULT_SERVICES], adminPin: DEFAULT_ADMIN_PIN
+      };
+      try {
+        let raw = null;
+        try { raw = window.localStorage.getItem(STORAGE_KEY); } catch (e) { raw = memoryStore[STORAGE_KEY]; }
+        if (!raw) {
+          try { raw = window.localStorage.getItem('ajay_repair_apk_v6'); } catch (e) {}
+        }
+        if (raw) Object.assign(base, JSON.parse(raw));
+      } catch (e) {}
+      base.set = { ...DEFAULT_SETTINGS, ...(base.set || {}) };
+      if (!base.set.wa) base.set.wa = OWNER_WHATSAPP;
+      if (!base.adminPin) base.adminPin = DEFAULT_ADMIN_PIN;
+      if (!Array.isArray(base.cats) || !base.cats.length) {
+        base.cats = ['Mobile Displays', 'Batteries', 'Chargers', 'USB Cables', 'Earphones', 'Covers', 'Tempered Glass', 'Other Accessories'];
+      }
+      return base;
+    }
+
+    let S = loadState();
+    function saveState() {
+      const data = JSON.stringify(S);
+      try { window.localStorage.setItem(STORAGE_KEY, data); } catch (e) { memoryStore[STORAGE_KEY] = data; }
+    }
+
+    async function hashSecret(secret, salt) {
+      const input = String(salt || '') + ':' + String(secret || '');
+      try {
+        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {}
+      let h = 2166136261;
+      for (let i = 0; i < input.length; i++) {
+        h ^= input.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'h_' + (h >>> 0).toString(16);
+    }
+
+    const uid = () => Math.random().toString(36).slice(2, 10);
+    const todayStr = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const esc = (str) => String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    let activeTab = 'Home', adminSubTab = 'Dashboard', isSignupMode = false, authErrorMsg = '';
+    let isAdminUnlocked = false, searchQuery = '', selectedCat = '', selectedProblem = '';
+    let adminBookingFilter = 'All', adminBookingSearch = '', lastCreatedBooking = null;
+    let draftProductImage = '';
+
+    const currentUser = () => S.users.find(u => u.id === S.cur) || null;
+
+    function toast(msg, type = 'ok') {
+      const wrap = document.getElementById('toast-wrap');
+      const div = document.createElement('div');
+      div.className = 'toast-msg' + (type === 'err' ? ' err' : '');
+      div.textContent = msg;
+      wrap.appendChild(div);
+      setTimeout(() => div.remove(), 3000);
+    }
+
+    function openModal(html) {
+      document.getElementById('modal-card').innerHTML = html;
+      document.getElementById('modal-bg').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-bg').classList.remove('open');
+    }
+
+    document.getElementById('modal-bg').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-bg') closeModal();
+    });
+
+    function normalizePhone(phoneOverride) {
+      let num = String(phoneOverride || S.set.wa || OWNER_WHATSAPP).replace(/\D/g, '');
+      if (num.length === 10) num = '91' + num;
+      return num;
+    }
+
+    function buildWhatsAppUrl(text, phoneOverride) {
+      const num = normalizePhone(phoneOverride);
+      return `https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(text)}`;
+    }
+
+    function openWhatsAppLink(text, phoneOverride) {
+      const url = buildWhatsAppUrl(text, phoneOverride);
+      try {
+        const win = window.open(url, '_blank', 'noopener,noreferrer');
+        if (win) return;
+      } catch (e) {}
+
+      try {
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } catch (e) {}
+
+      // Fallback modal in case browser/WebView blocks external intent launch
+      setTimeout(() => {
+        if (!document.hidden) {
+          openModal(`
+            <h3 style="margin:0 0 6px;font-size:16px;font-weight:700;">WhatsApp Message Ready</h3>
+            <p style="margin:0 0 10px;font-size:12px;color:#64748b;">To: +${esc(normalizePhone(phoneOverride))}</p>
+            <textarea id="wa-fallback-box" readonly class="textarea" rows="5" style="font-size:12px;margin-bottom:12px;">${esc(text)}</textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+              <button type="button" onclick="copyFallbackWa()" class="btn btn-sm btn-soft-indigo">Copy Message</button>
+              <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-emerald">Open WhatsApp</a>
+              <button type="button" onclick="closeModal()" class="btn btn-sm btn-outline">Close</button>
+            </div>
+          `);
+        }
+      }, 350);
+    }
+
+    function copyFallbackWa() {
+      const box = document.getElementById('wa-fallback-box');
+      if (!box) return;
+      box.select();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(box.value);
+        else document.execCommand('copy');
+      } catch (e) {
+        document.execCommand('copy');
+      }
+      toast('Message copied!');
+    }
+
+    function sendWhatsApp(text, phoneOverride) {
+      openWhatsAppLink(text, phoneOverride);
+    }
+
+    function orderProductById(prodId) {
+      const p = S.products.find(item => item.id === prodId);
+      if (!p) { toast('Item not found.', 'err'); return; }
+      const u = currentUser();
+      const hasDiscount = p.dp && Number(p.dp) > 0 && Number(p.dp) < Number(p.price);
+      const finalPrice = hasDiscount ? Number(p.dp) : Number(p.price);
+      const orderText =
+        `New Accessory Order - ${S.set.shop}\n` +
+        `Customer: ${u ? u.name : 'Customer'}\n` +
+        `Mobile: ${u ? u.phone : ''}\n` +
+        `Category: ${p.cat}\n` +
+        `Item: ${p.name}\n` +
+        (p.model ? `Model: ${p.model}\n` : '') +
+        `Price: ₹${finalPrice}`;
+      sendWhatsApp(orderText);
+    }
+
+    function sendCustomerCompletionAlert(bookingId, customMessage) {
+      const b = S.bookings.find(item => item.id === bookingId);
+      if (!b) return;
+      const msg = customMessage ||
+        `Namaste ${b.customerName},\n` +
+        `Your repair at ${S.set.shop} is ${b.status}!\n` +
+        `Ticket ID: ${b.id}\n` +
+        `Device: ${b.model}\n` +
+        `Issue: ${b.problem}\n` +
+        `Status: ${b.status}\n` +
+        (S.set.addr ? `Shop: ${S.set.addr}\n` : '') +
+        `Thank you for choosing ${S.set.shop}!`;
+      sendWhatsApp(msg, b.phone);
+    }
+
+    async function openShareAppModal() {
+      const shareUrl = S.set.apkUrl && S.set.apkUrl.trim()
+        ? S.set.apkUrl.trim()
+        : (window.location.href && window.location.href.startsWith('http') ? window.location.href : '');
+      const shareText = `${S.set.shop} — ${S.set.tag}\nBook repair or order accessories on WhatsApp: +91 7565814866${shareUrl ? `\nLink: ${shareUrl}` : ''}`;
+
+      if (navigator.share) {
+        try {
+          const payload = { title: S.set.shop, text: shareText };
+          if (shareUrl) payload.url = shareUrl;
+          await navigator.share(payload);
+          toast('Shared!');
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
+      }
+
+      openModal(`
+        <h3 style="margin:0 0 6px;font-size:16px;font-weight:700;">Share ${esc(S.set.shop)}</h3>
+        <p style="margin:0 0 12px;font-size:12px;color:#64748b;">
+          ${shareUrl ? 'Share your app/download link below.' : 'Add an APK download link in Admin → Shop & Rates if you want a direct download URL, or share details via WhatsApp.'}
+        </p>
+        <textarea id="share-copy-box" readonly class="textarea" rows="4" style="font-size:12px;margin-bottom:14px;">${esc(shareText)}</textarea>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+          <button type="button" onclick="copyShareText()" class="btn btn-sm btn-soft-indigo">Copy</button>
+          <button type="button" onclick="closeModal(); sendWhatsApp(document.getElementById('share-copy-box') ? document.getElementById('share-copy-box').value : '');" class="btn btn-sm btn-emerald">WhatsApp</button>
+          <button type="button" onclick="closeModal()" class="btn btn-sm btn-outline">Close</button>
+        </div>
+      `);
+    }
+
+    function copyShareText() {
+      const box = document.getElementById('share-copy-box');
+      if (!box) return;
+      box.select();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(box.value);
+        else document.execCommand('copy');
+      } catch (e) {
+        document.execCommand('copy');
+      }
+      toast('Copied!');
+    }
+
+    let tapCount = 0, lastTap = 0;
+    function handleTitleTap() {
+      const now = Date.now();
+      tapCount = (now - lastTap < 1500) ? tapCount + 1 : 1;
+      lastTap = now;
+      if (tapCount >= 7) { tapCount = 0; openAdminLock(); }
+    }
+
+    function openAdminLock() { isAdminUnlocked = false; activeTab = 'Dev'; authErrorMsg = ''; render(); window.scrollTo(0, 0); }
+    function navigate(tab) { if (tab !== 'Dev') isAdminUnlocked = false; activeTab = tab; authErrorMsg = ''; render(); window.scrollTo(0, 0); }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      authErrorMsg = '';
+      const fd = new FormData(e.target);
+      const phone = String(fd.get('phone') || '').replace(/\D/g, '');
+      const password = String(fd.get('password') || '');
+      const name = String(fd.get('name') || '').trim();
+
+      if (!/^[0-9]{10}$/.test(phone)) { authErrorMsg = 'Enter a valid 10-digit mobile number.'; render(); return; }
+      if (password.length < 4) { authErrorMsg = 'Password must be at least 4 characters.'; render(); return; }
+
+      if (isSignupMode) {
+        if (name.length < 2) { authErrorMsg = 'Enter your full name.'; render(); return; }
+        if (S.users.some(u => u.phone === phone)) { authErrorMsg = 'Mobile number already registered.'; render(); return; }
+        const salt = uid();
+        const h = await hashSecret(password, salt);
+        const user = { id: uid(), name, phone, salt, h };
+        S.users.push(user); S.cur = user.id; saveState(); activeTab = 'Home'; render(); toast(`Welcome, ${user.name}!`);
+      } else {
+        const user = S.users.find(u => u.phone === phone);
+        if (!user) { authErrorMsg = 'Account not found. Please create an account.'; render(); return; }
+        if ((await hashSecret(password, user.salt)) !== user.h) { authErrorMsg = 'Incorrect password.'; render(); return; }
+        S.cur = user.id; saveState(); activeTab = 'Home'; render(); toast(`Welcome back, ${user.name}!`);
+      }
+    }
+
+    function logoutUser() { S.cur = null; isAdminUnlocked = false; activeTab = 'Home'; authErrorMsg = ''; saveState(); render(); toast('Signed out'); }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const u = currentUser();
+      if (!u) return;
+      const fd = new FormData(e.target);
+      const model = String(fd.get('model') || '').trim();
+      const problem = String(fd.get('problem') || selectedProblem || '').trim();
+      const notes = String(fd.get('notes') || '').trim();
+      const date = String(fd.get('date') || todayStr()).trim();
+      const sendWa = fd.get('sendWa') === 'on';
+
+      if (model.length < 2) { toast('Enter your phone brand and model.', 'err'); return; }
+      if (!problem) { toast('Select or enter the problem.', 'err'); return; }
+
+      const booking = {
+        id: 'RPR-' + uid().toUpperCase(),
+        uid: u.id,
+        customerName: u.name,
+        phone: u.phone,
+        model,
+        problem,
+        notes,
+        date,
+        status: 'Pending',
+        createdAt: new Date().toISOString()
+      };
+
+      S.bookings.unshift(booking);
+      lastCreatedBooking = booking;
+      selectedProblem = '';
+      saveState();
+      render();
+      toast(`Booking ${booking.id} created!`);
+
+      if (sendWa) {
+        const msg = `New Repair Booking - ${S.set.shop}\nID: ${booking.id}\nCustomer: ${u.name} (${u.phone})\nDevice: ${model}\nIssue: ${problem}${notes ? `\nNotes: ${notes}` : ''}\nPreferred Date: ${date}`;
+        sendWhatsApp(msg);
+      }
+    }
+
+    function unlockAdmin(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const pin = String(fd.get('pin') || '').trim();
+      if (pin === String(S.adminPin || DEFAULT_ADMIN_PIN)) {
+        isAdminUnlocked = true;
+        authErrorMsg = '';
+        render();
+        toast('Admin unlocked');
+      } else {
+        authErrorMsg = 'Invalid admin PIN.';
+        render();
+      }
+    }
+
+    function updateBookingStatus(bookingId, newStatus) {
+      const b = S.bookings.find(item => item.id === bookingId);
+      if (!b) return;
+      b.status = newStatus;
+      saveState();
+      render();
+      toast(`${b.id} → ${newStatus}`);
+
+      if (newStatus === 'Completed') {
+        openModal(`
+          <h3 style="margin:0 0 6px;font-size:16px;font-weight:700;">Repair Marked Completed!</h3>
+          <p style="margin:0 0 12px;font-size:12px;color:#64748b;">
+            Send a WhatsApp completion alert to <strong>${esc(b.customerName)}</strong> (+91 ${esc(b.phone)}) for <strong>${esc(b.model)}</strong>?
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+            <button type="button" onclick="closeModal()" class="btn btn-sm btn-outline">Later</button>
+            <button type="button" onclick="closeModal(); sendCustomerCompletionAlert('${esc(b.id)}');" class="btn btn-sm btn-emerald">Send WhatsApp Alert</button>
+          </div>
+        `);
+      }
+    }
+
+    function saveShopSettings(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      S.set.shop = String(fd.get('shop') || DEFAULT_SETTINGS.shop).trim() || DEFAULT_SETTINGS.shop;
+      S.set.tag = String(fd.get('tag') || DEFAULT_SETTINGS.tag).trim() || DEFAULT_SETTINGS.tag;
+      S.set.banner = String(fd.get('banner') || DEFAULT_SETTINGS.banner).trim() || DEFAULT_SETTINGS.banner;
+      S.set.wa = String(fd.get('wa') || OWNER_WHATSAPP).replace(/\D/g, '') || OWNER_WHATSAPP;
+      S.set.open = String(fd.get('open') || '').trim();
+      S.set.addr = String(fd.get('addr') || '').trim();
+      S.set.offer = String(fd.get('offer') || '').trim();
+      S.set.apkUrl = String(fd.get('apkUrl') || '').trim();
+      saveState();
+      render();
+      toast('Shop settings saved');
+    }
+
+    function changeAdminPinSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const currentPin = String(fd.get('currentPin') || '').trim();
+      const newPin = String(fd.get('newPin') || '').trim();
+      const confirmPin = String(fd.get('confirmPin') || '').trim();
+
+      if (currentPin !== String(S.adminPin || DEFAULT_ADMIN_PIN)) {
+        toast('Current Admin PIN is incorrect.', 'err');
+        return;
+      }
+      if (!/^[0-9]{4,8}$/.test(newPin)) {
+        toast('New PIN must be 4 to 8 digits.', 'err');
+        return;
+      }
+      if (newPin !== confirmPin) {
+        toast('New PIN and Confirm PIN do not match.', 'err');
+        return;
+      }
+
+      S.adminPin = newPin;
+      saveState();
+      e.target.reset();
+      toast('Admin PIN updated successfully!');
+    }
+
+    function addServiceRate(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const n = String(fd.get('name') || '').trim();
+      const p = Number(fd.get('price') || 0);
+      if (!n || p <= 0) { toast('Enter valid service name and price.', 'err'); return; }
+      S.services.push({ id: 'srv-' + uid(), n, p });
+      saveState();
+      render();
+      toast('Service added');
+    }
+
+    function deleteServiceRate(id) {
+      S.services = S.services.filter(s => s.id !== id);
+      saveState();
+      render();
+      toast('Service removed');
+    }
+
+    function handleAccessoryImageUpload(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) {
+        draftProductImage = '';
+        const prev = document.getElementById('add-prod-preview');
+        if (prev) prev.innerHTML = '';
+        return;
+      }
+      if (!file.type.startsWith('image/')) {
+        toast('Please select a valid image file.', 'err');
+        input.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const maxSide = 640;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSide) {
+            h = Math.round((h * maxSide) / w);
+            w = maxSide;
+          } else if (h > maxSide) {
+            w = Math.round((w * maxSide) / h);
+            h = maxSide;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          draftProductImage = canvas.toDataURL('image/jpeg', 0.78);
+          const prev = document.getElementById('add-prod-preview');
+          if (prev) {
+            prev.innerHTML = `<img src="${draftProductImage}" alt="Preview" style="width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;" />`;
+          }
+          toast('Image attached');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addAccessoryProduct(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = String(fd.get('name') || '').trim();
+      const model = String(fd.get('model') || '').trim();
+      const cat = String(fd.get('cat') || S.cats[0] || 'Other Accessories').trim();
+      const price = Number(fd.get('price') || 0);
+      const dpRaw = String(fd.get('dp') || '').trim();
+      const dp = dpRaw ? Number(dpRaw) : 0;
+      const stock = Math.max(0, Number(fd.get('stock') || 0));
+      const desc = String(fd.get('desc') || '').trim();
+      const feat = fd.get('feat') === 'on';
+      const img = draftProductImage || '';
+
+      if (!name || price <= 0) { toast('Enter item name and valid rate.', 'err'); return; }
+      S.products.unshift({ id: 'prd-' + uid(), name, model, cat, price, dp, stock, desc, img, feat, on: true });
+      draftProductImage = '';
+      saveState();
+      render();
+      toast('Accessory added');
+    }
+
+    function toggleProductStock(id, delta) {
+      const p = S.products.find(item => item.id === id);
+      if (!p) return;
+      p.stock = Math.max(0, Number(p.stock || 0) + delta);
+      saveState();
+      render();
+    }
+
+    function deleteProductById(id) {
+      S.products = S.products.filter(item => item.id !== id);
+      saveState();
+      render();
+      toast('Accessory deleted');
+    }
+
+    function renderTopbar(user) {
+      const tabs = [
+        { id: 'Home', label: 'Home' },
+        { id: 'Products', label: 'Accessories' },
+        { id: 'Booking', label: 'Book Repair' },
+        { id: 'Profile', label: 'My Repairs' }
+      ];
+      return `
+        <header class="topbar">
+          <div class="topbar-inner">
+            <div class="brand-trigger" onclick="handleTitleTap()">
+              <div class="brand-badge">A</div>
+              <div style="min-width:0;">
+                <div class="brand-title">${esc(S.set.shop)}</div>
+                <div class="brand-sub">${esc(S.set.tag)}</div>
+              </div>
+            </div>
+            <nav class="nav-desktop">
+              ${tabs.map(t => `<button type="button" onclick="navigate('${t.id}')" class="nav-btn ${activeTab === t.id ? 'active' : ''}">${t.label}</button>`).join('')}
+            </nav>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <button type="button" onclick="openShareAppModal()" class="btn btn-sm btn-soft-indigo">Share</button>
+              <button type="button" onclick="openAdminLock()" class="btn btn-sm btn-outline">Admin</button>
+              ${user ? `<button type="button" onclick="logoutUser()" class="btn btn-sm btn-outline">Sign Out</button>` : ''}
+            </div>
+          </div>
+          <div class="nav-mobile">
+            ${tabs.map(t => `<button type="button" onclick="navigate('${t.id}')" class="nav-btn ${activeTab === t.id ? 'active' : ''}">${t.label}</button>`).join('')}
+          </div>
+        </header>
+      `;
+    }
+
+    function renderAuth() {
+      return `
+        <div class="auth-wrap">
+          <div class="auth-box">
+            <div style="text-align:center;margin-bottom:22px;cursor:pointer;" onclick="handleTitleTap()">
+              <div class="brand-badge" style="width:48px;height:48px;margin:0 auto 10px;font-size:20px;">A</div>
+              <h1 style="margin:0;font-size:20px;font-weight:800;">${esc(S.set.shop)}</h1>
+              <p style="margin:3px 0 0;font-size:13px;font-weight:600;color:#4f46e5;">${esc(S.set.tag)}</p>
+            </div>
+            <div class="card">
+              <h2 style="margin:0 0 4px;font-size:16px;font-weight:700;">${isSignupMode ? 'Create Customer Account' : 'Customer Sign In'}</h2>
+              <p style="margin:0 0 16px;font-size:12px;color:#64748b;">${isSignupMode ? 'Register to book repairs & track status' : 'Sign in with your mobile number & password'}</p>
+              ${authErrorMsg ? `<div class="alert-err">${esc(authErrorMsg)}</div>` : ''}
+              <form onsubmit="handleAuthSubmit(event)" novalidate>
+                ${isSignupMode ? `<div class="field"><label class="label">Full Name</label><input type="text" name="name" required maxlength="60" placeholder="Your name" class="input" /></div>` : ''}
+                <div class="field"><label class="label">10-Digit Mobile Number</label><input type="tel" name="phone" required inputmode="numeric" maxlength="10" placeholder="9876543210" class="input" /></div>
+                <div class="field"><label class="label">Password</label><input type="password" name="password" required minlength="4" placeholder="Password" class="input" /></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;">${isSignupMode ? 'Create Account' : 'Sign In'}</button>
+              </form>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;color:#64748b;padding:0 4px;">
+              <div>
+                ${isSignupMode ? 'Already have an account?' : 'New customer?'}
+                <button type="button" onclick="isSignupMode = !isSignupMode; authErrorMsg = ''; render();" style="border:0;background:none;color:#4f46e5;font-weight:700;cursor:pointer;padding:0 4px;">
+                  ${isSignupMode ? 'Sign In' : 'Create Account'}
+                </button>
+              </div>
+              <button type="button" onclick="openAdminLock()" style="border:0;background:none;color:#475569;font-weight:600;cursor:pointer;">Admin Lock</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProductCard(p) {
+      const hasDiscount = p.dp && Number(p.dp) > 0 && Number(p.dp) < Number(p.price);
+      const finalPrice = hasDiscount ? Number(p.dp) : Number(p.price);
+      return `
+        <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            ${p.img
+              ? `<img src="${p.img}" alt="${esc(p.name)}" class="prod-img" />`
+              : `<div class="prod-img-placeholder">${esc(p.cat)}</div>`
+            }
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <span class="badge">${esc(p.cat)}</span>
+              <span style="font-size:11px;font-weight:700;color:${p.stock > 0 ? '#059669' : '#dc2626'};">${p.stock > 0 ? `${p.stock} in stock` : 'Out of stock'}</span>
+            </div>
+            <h3 style="margin:0;font-size:15px;font-weight:700;">${esc(p.name)}</h3>
+            ${p.model ? `<div style="margin-top:4px;font-size:12px;font-weight:600;color:#4338ca;">Model: ${esc(p.model)}</div>` : ''}
+            ${p.desc ? `<p style="margin:6px 0 0;font-size:12px;color:#64748b;">${esc(p.desc)}</p>` : ''}
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid #f1f5f9;">
+            <div>
+              <strong style="font-size:16px;">₹${finalPrice}</strong>
+              ${hasDiscount ? `<span style="font-size:12px;color:#94a3b8;text-decoration:line-through;margin-left:6px;">₹${p.price}</span>` : ''}
+            </div>
+            ${p.stock > 0
+              ? `<button type="button" data-prod-id="${esc(p.id)}" onclick="orderProductById(this.getAttribute('data-prod-id'))" class="btn btn-sm btn-primary">Order</button>`
+              : `<span style="font-size:12px;color:#94a3b8;">Unavailable</span>`
+            }
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHome() {
+      const u = currentUser();
+      const featured = S.products.filter(p => p.on && p.feat);
+      const myBookings = S.bookings.filter(b => b.uid === u.id);
+      const activeRepairs = myBookings.filter(b => !['Completed', 'Cancelled'].includes(b.status)).length;
+      const inStockCount = S.products.filter(p => p.on && p.stock > 0).length;
+      const supportMsg = `Hello ${S.set.shop}, my name is ${u.name}. I need help with my phone.`;
+
+      return `
+        <div class="container">
+          <section class="hero">
+            <div class="hero-pill">● Namaste, ${esc(u.name)}</div>
+            <h1 style="margin:12px 0 6px;font-size:22px;font-weight:800;">${esc(S.set.banner)}</h1>
+            <p style="margin:0;font-size:13px;color:#e0e7ff;">${S.set.open ? esc(S.set.open) : ''} ${S.set.addr ? '· ' + esc(S.set.addr) : ''}</p>
+            ${S.set.offer ? `<div class="hero-offer">★ ${esc(S.set.offer)}</div>` : ''}
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
+              <button type="button" onclick="selectedProblem=''; navigate('Booking')" class="btn btn-white">Book a Repair</button>
+              <button type="button" data-wa="${esc(supportMsg)}" onclick="sendWhatsApp(this.getAttribute('data-wa'))" class="btn btn-glass">WhatsApp Support</button>
+            </div>
+          </section>
+
+          <div class="grid-3" style="margin-top:18px;">
+            <div class="stat-card" onclick="navigate('Profile')"><div><div style="font-size:12px;color:#64748b;font-weight:600;">Active Repairs</div><div class="stat-val" style="color:#4338ca;">${activeRepairs}</div></div><span class="badge">Track</span></div>
+            <div class="stat-card" onclick="navigate('Products')"><div><div style="font-size:12px;color:#64748b;font-weight:600;">Accessories Ready</div><div class="stat-val" style="color:#0891b2;">${inStockCount} Items</div></div><span class="badge">Store</span></div>
+            <div class="stat-card" onclick="navigate('Booking')"><div><div style="font-size:12px;color:#64748b;font-weight:600;">Repair Services</div><div class="stat-val" style="color:#059669;">${S.services.length} Plans</div></div><span class="badge">Rates</span></div>
+          </div>
+
+          ${S.services.length ? `
+            <div class="section-head"><h2 class="section-title">Popular Repair Rates</h2><button type="button" onclick="navigate('Booking')" style="border:0;background:none;color:#4f46e5;font-size:12px;font-weight:700;cursor:pointer;">Book →</button></div>
+            <div class="card" style="padding:0;overflow:hidden;">${S.services.map(s => `<div class="row-item"><span style="font-weight:600;">${esc(s.n)}</span><span class="badge">From ₹${esc(s.p)}</span></div>`).join('')}</div>
+          ` : ''}
+
+          ${featured.length ? `
+            <div class="section-head"><h2 class="section-title">Featured Accessories</h2><button type="button" onclick="navigate('Products')" style="border:0;background:none;color:#4f46e5;font-size:12px;font-weight:700;cursor:pointer;">View all →</button></div>
+            <div class="grid-3">${featured.map(renderProductCard).join('')}</div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function handleSearchInput(el) {
+      searchQuery = el.value;
+      const listEl = document.getElementById('products-list-area');
+      if (listEl) {
+        listEl.innerHTML = renderFilteredProductsHtml();
+      } else {
+        render();
+      }
+    }
+
+    function renderFilteredProductsHtml() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = S.products.filter(p =>
+        p.on &&
+        (!selectedCat || p.cat === selectedCat) &&
+        (!q || (p.name + ' ' + (p.model || '') + ' ' + p.cat + ' ' + (p.desc || '')).toLowerCase().includes(q))
+      );
+      if (!filtered.length) {
+        return `<div class="card" style="text-align:center;color:#64748b;">No matching accessories found${selectedCat ? ` in ${esc(selectedCat)}` : ''}.</div>`;
+      }
+      return `<div class="grid-3">${filtered.map(renderProductCard).join('')}</div>`;
+    }
+
+    function renderProducts() {
+      const allCats = ['', ...S.cats];
+      return `
+        <div class="container">
+          <h1 style="margin:0 0 4px;font-size:20px;font-weight:800;">Mobile Accessories</h1>
+          <p style="margin:0;font-size:12px;color:#64748b;">Select a category or search by name/model, then tap Order for WhatsApp.</p>
+          <div class="field" style="margin-top:14px;">
+            <input id="accessory-search-input" type="text" value="${esc(searchQuery)}" oninput="handleSearchInput(this)" placeholder="Search displays, batteries, chargers, models..." class="input" style="background:#ffffff;" />
+          </div>
+          <div class="chip-row" style="margin-bottom:18px;">
+            ${allCats.map(c => `
+              <button type="button" data-cat="${esc(c)}" onclick="selectedCat = this.getAttribute('data-cat'); render();" class="chip ${selectedCat === c ? 'active' : ''}">${c ? esc(c) : 'All'}</button>
+            `).join('')}
+          </div>
+          <div id="products-list-area">
+            ${renderFilteredProductsHtml()}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBooking() {
+      return `
+        <div class="container-sm">
+          <h1 style="margin:0 0 4px;font-size:20px;font-weight:800;">Book a Repair</h1>
+          <p style="margin:0 0 16px;font-size:12px;color:#64748b;">Submit your device issue to get a repair ticket and track progress.</p>
+
+          ${lastCreatedBooking ? `
+            <div class="card" style="margin-bottom:16px;border-color:#a5f3fc;background:#f0f9ff;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <strong style="font-size:14px;color:#0369a1;">Ticket Created: ${esc(lastCreatedBooking.id)}</strong>
+                <span class="badge">${esc(lastCreatedBooking.status)}</span>
+              </div>
+              <p style="margin:6px 0 0;font-size:12px;color:#334155;">${esc(lastCreatedBooking.model)} — ${esc(lastCreatedBooking.problem)}</p>
+            </div>
+          ` : ''}
+
+          <div class="card">
+            <form onsubmit="handleBookingSubmit(event)">
+              <div class="field">
+                <label class="label">Quick Select Common Problem</label>
+                <div class="chip-row">
+                  ${COMMON_PROBLEMS.map(prob => `
+                    <button type="button" data-prob="${esc(prob)}" onclick="selectedProblem = this.getAttribute('data-prob'); render();" class="chip ${selectedProblem === prob ? 'active' : ''}">${esc(prob)}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="label">Device Brand & Model</label>
+                <input type="text" name="model" required placeholder="e.g., Redmi Note 12 / iPhone 13" class="input" />
+              </div>
+
+              <div class="field">
+                <label class="label">Issue / Problem</label>
+                <input type="text" name="problem" required value="${esc(selectedProblem)}" placeholder="Describe the issue" class="input" />
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label class="label">Preferred Date</label>
+                  <input type="date" name="date" value="${esc(todayStr())}" class="input" />
+                </div>
+                <div class="field">
+                  <label class="label">Extra Notes (Optional)</label>
+                  <input type="text" name="notes" placeholder="e.g., Data backup needed" class="input" />
+                </div>
+              </div>
+
+              <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#334155;margin-bottom:16px;cursor:pointer;">
+                <input type="checkbox" name="sendWa" checked />
+                Also send booking details on WhatsApp
+              </label>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Repair Booking</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTimeline(currentStatus) {
+      const idx = REPAIR_STATUSES.indexOf(currentStatus);
+      return `
+        <div class="timeline">
+          ${REPAIR_STATUSES.map((st, i) => {
+            const done = idx >= 0 && i <= idx;
+            return `
+              <div class="t-step">
+                <div class="t-dot-wrap">
+                  <div class="t-line ${i === 0 ? 'empty' : (done ? 'done' : '')}"></div>
+                  <div class="t-dot ${done ? 'done' : ''}"></div>
+                  <div class="t-line ${i === REPAIR_STATUSES.length - 1 ? 'empty' : (i < idx ? 'done' : '')}"></div>
+                </div>
+                <div class="t-label ${done ? 'done' : ''}">${esc(st)}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderProfile() {
+      const u = currentUser();
+      const mine = S.bookings.filter(b => b.uid === u.id);
+
+      return `
+        <div class="container-sm">
+          <div class="card" style="margin-bottom:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <h1 style="margin:0;font-size:18px;font-weight:800;">${esc(u.name)}</h1>
+                <p style="margin:2px 0 0;font-size:12px;color:#64748b;">+91 ${esc(u.phone)}</p>
+              </div>
+              <span class="badge">${mine.length} Total</span>
+            </div>
+          </div>
+
+          <h2 class="section-title" style="margin-bottom:12px;">My Repair Tickets</h2>
+          ${mine.length ? mine.map(b => `
+            <div class="card" style="margin-bottom:12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <strong style="font-size:14px;">${esc(b.id)} · ${esc(b.model)}</strong>
+                <span class="badge">${esc(b.status)}</span>
+              </div>
+              <p style="margin:6px 0 0;font-size:13px;color:#334155;">${esc(b.problem)}</p>
+              <p style="margin:3px 0 0;font-size:11px;color:#64748b;">Date: ${esc(b.date)}${b.notes ? ' · ' + esc(b.notes) : ''}</p>
+              ${renderTimeline(b.status)}
+            </div>
+          `).join('') : `
+            <div class="card" style="text-align:center;color:#64748b;">
+              No repair tickets yet. <button type="button" onclick="navigate('Booking')" style="border:0;background:none;color:#4f46e5;font-weight:700;cursor:pointer;">Book one now</button>.
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderAdmin() {
+      if (!isAdminUnlocked) {
+        return `
+          <div class="container-sm">
+            <div class="card" style="margin-top:24px;">
+              <h1 style="margin:0 0 6px;font-size:18px;font-weight:800;">Admin Access</h1>
+              <p style="margin:0 0 14px;font-size:12px;color:#64748b;">Enter your shop PIN to manage bookings, accessories, and rates.</p>
+              ${authErrorMsg ? `<div class="alert-err">${esc(authErrorMsg)}</div>` : ''}
+              <form onsubmit="unlockAdmin(event)">
+                <div class="field">
+                  <label class="label">Admin PIN</label>
+                  <input type="password" name="pin" inputmode="numeric" maxlength="8" required placeholder="Enter PIN" class="input" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Admin</button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      const subTabs = ['Dashboard', 'Bookings', 'Accessories', 'Shop & Rates'];
+      const filteredBookings = S.bookings.filter(b => {
+        const matchStatus = adminBookingFilter === 'All' || b.status === adminBookingFilter;
+        const q = adminBookingSearch.toLowerCase();
+        const matchSearch = !q || (b.id + ' ' + b.customerName + ' ' + b.phone + ' ' + b.model + ' ' + b.problem).toLowerCase().includes(q);
+        return matchStatus && matchSearch;
+      });
+
+      return `
+        <div class="container">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+            <div>
+              <h1 style="margin:0;font-size:20px;font-weight:800;">Admin Panel</h1>
+              <p style="margin:2px 0 0;font-size:12px;color:#64748b;">${esc(S.set.shop)}</p>
+            </div>
+            <button type="button" onclick="isAdminUnlocked = false; render();" class="btn btn-sm btn-outline">Lock Admin</button>
+          </div>
+
+          <div class="chip-row" style="margin-bottom:16px;">
+            ${subTabs.map(t => `<button type="button" onclick="adminSubTab = '${t}'; render();" class="chip ${adminSubTab === t ? 'active' : ''}">${t}</button>`).join('')}
+          </div>
+
+          ${adminSubTab === 'Dashboard' ? `
+            <div class="grid-3">
+              <div class="stat-card" onclick="adminSubTab = 'Bookings'; render();"><div><div style="font-size:12px;color:#64748b;">Total Bookings</div><div class="stat-val" style="color:#4338ca;">${S.bookings.length}</div></div><span class="badge">Repairs</span></div>
+              <div class="stat-card" onclick="adminSubTab = 'Accessories'; render();"><div><div style="font-size:12px;color:#64748b;">Accessories</div><div class="stat-val" style="color:#0891b2;">${S.products.length}</div></div><span class="badge">Items</span></div>
+              <div class="stat-card" onclick="adminSubTab = 'Shop & Rates'; render();"><div><div style="font-size:12px;color:#64748b;">Service Plans</div><div class="stat-val" style="color:#059669;">${S.services.length}</div></div><span class="badge">Rates</span></div>
+            </div>
+          ` : ''}
+
+          ${adminSubTab === 'Bookings' ? `
+            <div class="field">
+              <input type="text" value="${esc(adminBookingSearch)}" oninput="adminBookingSearch = this.value; render();" placeholder="Search by ID, customer, phone, model..." class="input" style="background:#ffffff;" />
+            </div>
+            <div class="chip-row" style="margin-bottom:14px;">
+              ${['All', ...REPAIR_STATUSES].map(st => `<button type="button" onclick="adminBookingFilter = '${st}'; render();" class="chip ${adminBookingFilter === st ? 'active' : ''}">${st}</button>`).join('')}
+            </div>
+            ${filteredBookings.length ? filteredBookings.map(b => `
+              <div class="card" style="margin-bottom:12px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                  <div>
+                    <strong style="font-size:14px;">${esc(b.id)} · ${esc(b.model)}</strong>
+                    <div style="font-size:12px;color:#64748b;">${esc(b.customerName)} (+91 ${esc(b.phone)}) · ${esc(b.date)}</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <select onchange="updateBookingStatus('${esc(b.id)}', this.value)" class="select" style="width:auto;height:36px;font-size:12px;">
+                      ${REPAIR_STATUSES.map(st => `<option value="${st}" ${b.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                    </select>
+                    <button type="button" onclick="sendCustomerCompletionAlert('${esc(b.id)}')" class="btn btn-sm btn-emerald">
+                      ${b.status === 'Completed' ? 'Send Completion WA' : 'WhatsApp Customer'}
+                    </button>
+                  </div>
+                </div>
+                <p style="margin:8px 0 0;font-size:13px;color:#334155;">${esc(b.problem)}${b.notes ? ' — ' + esc(b.notes) : ''}</p>
+              </div>
+            `).join('') : `<div class="card" style="text-align:center;color:#64748b;">No bookings match this filter.</div>`}
+          ` : ''}
+
+          ${adminSubTab === 'Accessories' ? `
+            <div class="card" style="margin-bottom:16px;">
+              <h2 class="section-title" style="margin-bottom:12px;">Add Accessory (Name, Rate, Model & Image)</h2>
+              <form onsubmit="addAccessoryProduct(event)">
+                <div class="grid-2">
+                  <div class="field"><label class="label">Item Name</label><input type="text" name="name" required class="input" placeholder="e.g., OLED Display Combo" /></div>
+                  <div class="field"><label class="label">Compatible Model</label><input type="text" name="model" class="input" placeholder="e.g., Redmi Note 12 Pro / iPhone 13" /></div>
+                  <div class="field">
+                    <label class="label">Category</label>
+                    <select name="cat" class="select">
+                      ${S.cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="field"><label class="label">Rate / MRP (₹)</label><input type="number" name="price" min="1" required class="input" placeholder="1499" /></div>
+                  <div class="field"><label class="label">Discounted Rate (₹, optional)</label><input type="number" name="dp" min="0" class="input" placeholder="1299" /></div>
+                  <div class="field"><label class="label">Stock Qty</label><input type="number" name="stock" min="0" value="10" required class="input" /></div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="field">
+                    <label class="label">Item Image</label>
+                    <input type="file" accept="image/*" onchange="handleAccessoryImageUpload(this)" class="input" style="padding:8px;height:auto;background:#ffffff;" />
+                    <div id="add-prod-preview" style="margin-top:8px;"></div>
+                  </div>
+                  <div class="field">
+                    <label class="label">Short Description</label>
+                    <input type="text" name="desc" class="input" placeholder="e.g., Original quality with warranty" />
+                  </div>
+                </div>
+
+                <label style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:12px;cursor:pointer;">
+                  <input type="checkbox" name="feat" checked /> Feature on Home screen
+                </label>
+                <button type="submit" class="btn btn-primary">Add Accessory</button>
+              </form>
+            </div>
+
+            <div class="grid-3">
+              ${S.products.map(p => `
+                <div class="card">
+                  ${p.img
+                    ? `<img src="${p.img}" alt="${esc(p.name)}" class="prod-img" style="height:120px;" />`
+                    : `<div class="prod-img-placeholder" style="height:120px;">${esc(p.cat)}</div>`
+                  }
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <span class="badge">${esc(p.cat)}</span>
+                    <strong style="font-size:12px;">Stock: ${esc(p.stock)}</strong>
+                  </div>
+                  <div style="font-weight:700;font-size:14px;">${esc(p.name)}</div>
+                  ${p.model ? `<div style="font-size:12px;color:#4338ca;font-weight:600;margin-top:2px;">Model: ${esc(p.model)}</div>` : ''}
+                  <div style="font-size:13px;color:#475569;margin:4px 0 10px;">₹${esc(p.dp && p.dp < p.price ? p.dp : p.price)}</div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" onclick="toggleProductStock('${esc(p.id)}', -1)" class="btn btn-sm btn-outline">-1</button>
+                    <button type="button" onclick="toggleProductStock('${esc(p.id)}', 1)" class="btn btn-sm btn-soft-indigo">+1</button>
+                    <button type="button" onclick="deleteProductById('${esc(p.id)}')" class="btn btn-sm btn-danger">Delete</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${adminSubTab === 'Shop & Rates' ? `
+            <div class="grid-2">
+              <div>
+                <div class="card" style="margin-bottom:16px;">
+                  <h2 class="section-title" style="margin-bottom:12px;">Change Admin PIN</h2>
+                  <form onsubmit="changeAdminPinSubmit(event)">
+                    <div class="field"><label class="label">Current Admin PIN</label><input type="password" name="currentPin" inputmode="numeric" maxlength="8" required class="input" placeholder="Enter current PIN" /></div>
+                    <div class="field"><label class="label">New Admin PIN (4–8 digits)</label><input type="password" name="newPin" inputmode="numeric" maxlength="8" required class="input" placeholder="Enter new PIN" /></div>
+                    <div class="field"><label class="label">Confirm New PIN</label><input type="password" name="confirmPin" inputmode="numeric" maxlength="8" required class="input" placeholder="Re-enter new PIN" /></div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Update Admin PIN</button>
+                  </form>
+                </div>
+
+                <div class="card">
+                  <h2 class="section-title" style="margin-bottom:12px;">Shop & WhatsApp Settings</h2>
+                  <form onsubmit="saveShopSettings(event)">
+                    <div class="field"><label class="label">Shop Name</label><input type="text" name="shop" value="${esc(S.set.shop)}" class="input" /></div>
+                    <div class="field"><label class="label">Tagline</label><input type="text" name="tag" value="${esc(S.set.tag)}" class="input" /></div>
+                    <div class="field"><label class="label">Hero Banner</label><input type="text" name="banner" value="${esc(S.set.banner)}" class="input" /></div>
+                    <div class="field"><label class="label">Owner WhatsApp Number</label><input type="text" name="wa" value="${esc(S.set.wa)}" class="input" /></div>
+                    <div class="field"><label class="label">Opening Hours</label><input type="text" name="open" value="${esc(S.set.open)}" class="input" /></div>
+                    <div class="field"><label class="label">Address</label><input type="text" name="addr" value="${esc(S.set.addr)}" class="input" /></div>
+                    <div class="field"><label class="label">Offer Banner</label><input type="text" name="offer" value="${esc(S.set.offer)}" class="input" /></div>
+                    <div class="field"><label class="label">APK / Download Link (Optional)</label><input type="text" name="apkUrl" value="${esc(S.set.apkUrl)}" class="input" placeholder="https://..." /></div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Save Settings</button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2 class="section-title" style="margin-bottom:12px;">Repair Service Rates</h2>
+                <form onsubmit="addServiceRate(event)" style="margin-bottom:14px;">
+                  <div class="field"><label class="label">Service Name</label><input type="text" name="name" required class="input" placeholder="e.g., Speaker / Mic Repair" /></div>
+                  <div class="field"><label class="label">Starting Price (₹)</label><input type="number" name="price" min="1" required class="input" placeholder="250" /></div>
+                  <button type="submit" class="btn btn-emerald" style="width:100%;">Add Rate</button>
+                </form>
+                <div style="border-top:1px solid #f1f5f9;">
+                  ${S.services.map(srv => `
+                    <div class="row-item" style="padding:10px 0;">
+                      <div><strong>${esc(srv.n)}</strong> · <span style="color:#4f46e5;font-weight:700;">₹${esc(srv.p)}</span></div>
+                      <button type="button" onclick="deleteServiceRate('${esc(srv.id)}')" class="btn btn-sm btn-danger">Remove</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      if (activeTab === 'Dev') {
+        app.innerHTML = renderTopbar(currentUser()) + renderAdmin();
+        return;
+      }
+      const user = currentUser();
+      if (!user) {
+        app.innerHTML = renderAuth();
+        return;
+      }
+      let viewHtml = '';
+      if (activeTab === 'Home') viewHtml = renderHome();
+      else if (activeTab === 'Products') viewHtml = renderProducts();
+      else if (activeTab === 'Booking') viewHtml = renderBooking();
+      else if (activeTab === 'Profile') viewHtml = renderProfile();
+      else viewHtml = renderHome();
+
+      app.innerHTML = renderTopbar(user) + viewHtml;
+    }
+
+    render();
+  </script>
+</body>
+</html>

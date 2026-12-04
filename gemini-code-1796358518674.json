@@ -1,0 +1,92 @@
+{
+  "app": {
+    "name": "Ajay Mobile Repairing",
+    "tagline": "Smart Repair, Better Service",
+    "version": "1.0.0",
+    "defaultTab": "Home",
+    "currency": "INR",
+    "currencySymbol": "₹"
+  },
+  "hosting": {
+    "entryFile": "index.html",
+    "storageKey": "ajay_repair_apk_v7",
+    "publicBaseUrl": "",
+    "apkDownloadUrl": ""
+  },
+  "shop": {
+    "name": "Ajay Mobile Repairing",
+    "tagline": "Smart Repair, Better Service",
+    "banner": "Fast, reliable mobile repair & genuine accessories",
+    "whatsappNumber": "917565814866",
+    "openingHours": "Mon–Sat: 10:00 AM – 8:30 PM",
+    "address": "Main Market Road, Shop No. 12",
+    "offerBanner": "Free screen guard on every display replacement!",
+    "adminPin": "258963"
+  },
+  "categories": [
+    "Mobile Displays",
+    "Batteries",
+    "Chargers",
+    "USB Cables",
+    "Earphones",
+    "Covers",
+    "Tempered Glass",
+    "Other Accessories"
+  ],
+  "repairStatuses": [
+    "Pending",
+    "Accepted",
+    "In Progress",
+    "Ready",
+    "Completed"
+  ],
+  "services": [
+    { "id": "srv-1", "name": "Display / Touch Replacement", "price": 1200 },
+    { "id": "srv-2", "name": "Battery Replacement", "price": 800 },
+    { "id": "srv-3", "name": "Charging Jack / Port Repair", "price": 350 },
+    { "id": "srv-4", "name": "Software Flashing & Unlock", "price": 300 }
+  ],
+  "products": [
+    {
+      "id": "prd-1",
+      "name": "20W USB-C Fast Charger",
+      "model": "Universal Type-C",
+      "category": "Chargers",
+      "price": 899,
+      "discountPrice": 699,
+      "stock": 14,
+      "description": "PD 3.0 fast charging adapter with over-voltage protection.",
+      "image": "",
+      "featured": true,
+      "active": true
+    },
+    {
+      "id": "prd-2",
+      "name": "9H Edge-to-Edge Tempered Glass",
+      "model": "Redmi / Samsung / Vivo",
+      "category": "Tempered Glass",
+      "price": 299,
+      "discountPrice": 199,
+      "stock": 32,
+      "description": "Oleophobic anti-fingerprint coating for all major models.",
+      "image": "",
+      "featured": true,
+      "active": true
+    },
+    {
+      "id": "prd-3",
+      "name": "Braided Type-C to Type-C Cable (1.5m)",
+      "model": "All Type-C Devices",
+      "category": "USB Cables",
+      "price": 399,
+      "discountPrice": 299,
+      "stock": 20,
+      "description": "60W fast data & charging nylon braided cable.",
+      "image": "",
+      "featured": true,
+      "active": true
+    }
+  ],
+  "users": [],
+  "bookings": []
+}
